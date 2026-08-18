@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teranga Avis — Entreprises de confiance au Sénégal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo: #1F3654;
+    --indigo-deep: #142438;
+    --ochre: #E0A83E;
+    --coral: #D9614F;
+    --paper: #FBF5EA;
+    --paper-dim: #F2E9D8;
+    --ink: #201C16;
+    --ink-soft: #5B564C;
+    --line: rgba(32,28,22,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background: linear-gradient(180deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+    color:var(--paper);
+    padding:64px 0 48px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:auto 0 0 0; height:10px;
+    background: repeating-linear-gradient(90deg,
+      var(--ochre) 0 28px, var(--coral) 28px 56px, var(--paper) 56px 84px);
+    opacity:0.9;
+  }
+  .eyebrow{
+    font-size:13px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--ochre); font-weight:600; margin:0 0 14px;
+  }
+  .hero h1{
+    font-size:clamp(34px,5vw,52px);
+    line-height:1.05;
+    margin:0 0 16px;
+    max-width:11ch;
+  }
+  .hero p{
+    font-size:17px; line-height:1.55; color:rgba(251,245,234,0.78);
+    max-width:46ch; margin:0 0 28px;
+  }
+  .hero-stats{display:flex; gap:32px; flex-wrap:wrap;}
+  .stat b{display:block; font-family:'Fraunces',serif; font-size:26px; font-weight:600; color:var(--paper);}
+  .stat span{font-size:12.5px; color:rgba(251,245,234,0.6); text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:52px 0;}
+  .section-head{margin-bottom:28px;}
+  .section-head h2{font-size:26px; margin:0 0 8px;}
+  .section-head p{margin:0; color:var(--ink-soft); font-size:15px; max-width:52ch;}
+
+  /* ---------- Trust ranking ---------- */
+  .rank-list{display:flex; flex-direction:column; gap:14px;}
+  .rank-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:16px;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .rank-card::before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:5px;
+  }
+  .rank-card[data-tier="1"]::before{background:var(--ochre);}
+  .rank-card[data-tier="2"]::before{background:var(--coral);}
+  .rank-card[data-tier="3"]::before{background:var(--indigo);}
+  .rank-num{
+    font-family:'Fraunces',serif; font-weight:600; font-size:22px;
+    color:var(--ink-soft); width:34px; text-align:center;
+  }
+  .rank-info h3{font-size:17px; margin:0 0 4px;}
+  .rank-meta{font-size:13px; color:var(--ink-soft);}
+  .rank-meta .dot{margin:0 6px; opacity:0.5;}
+  .trust-bar-track{
+    height:6px; background:var(--paper-dim); border-radius:99px; margin-top:10px;
+    max-width:260px; overflow:hidden;
+  }
+  .trust-bar-fill{
+    height:100%; border-radius:99px;
+    background:linear-gradient(90deg, var(--ochre), var(--coral));
+  }
+  .rank-score{text-align:right;}
+  .rank-score b{font-family:'Fraunces',serif; font-size:20px; display:block;}
+  .rank-score span{font-size:12px; color:var(--ink-soft);}
+
+  /* ---------- Filters ---------- */
+  .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;}
+  .filter-btn{
+    font-family:'Work Sans',sans-serif; font-size:13.5px; font-weight:500;
+    padding:8px 16px; border-radius:99px; border:1px solid var(--line);
+    background:#fff; color:var(--ink-soft); cursor:pointer;
+    transition:all 0.15s ease;
+  }
+  .filter-btn:hover{border-color:var(--indigo);}
+  .filter-btn.active{background:var(--indigo); color:var(--paper); border-color:var(--indigo);}
+
+  /* ---------- Reviews ---------- */
+  .review-list{display:flex; flex-direction:column; gap:12px;}
+  .review-card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px;
+  }
+  .review-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px;}
+  .review-who{display:flex; align-items:center; gap:10px;}
+  .avatar{
+    width:36px; height:36px; border-radius:50%;
+    background:var(--indigo); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; font-size:14px;
+    flex-shrink:0;
+  }
+  .who-name{font-size:14.5px; font-weight:600;}
+  .who-biz{font-size:12.5px; color:var(--ink-soft);}
+  .stars{color:var(--ochre); font-size:14px; letter-spacing:1px; white-space:nowrap;}
+  .review-text{font-size:14.5px; line-height:1.55; color:var(--ink); margin:6px 0 8px;}
+  .review-foot{font-size:12px; color:var(--ink-soft); display:flex; gap:10px; align-items:center;}
+  .rank-pill{
+    font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px;
+    background:var(--paper-dim); color:var(--indigo);
+  }
+
+  footer{
+    padding:36px 0 60px; text-align:center; color:var(--ink-soft); font-size:13px;
+  }
+  footer .mark{font-family:'Fraunces',serif; font-weight:600; color:var(--indigo); font-size:15px; margin-bottom:6px;}
+
+  @media (max-width:600px){
+    .rank-card{grid-template-columns:auto 1fr; }
+    .rank-score{grid-column:1 / -1; text-align:left; display:flex; align-items:center; gap:8px;}
+    .trust-bar-track{max-width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Teranga Avis · Dakar, Sénégal</p>
+    <h1>Les entreprises en qui le Sénégal a confiance</h1>
+    <p>Un classement simple et honnête des petites entreprises les mieux notées, suivi des 20 derniers avis vérifiés laissés par de vrais clients.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>312</b><span>Entreprises inscrites</span></div>
+      <div class="stat"><b>4 890</b><span>Avis vérifiés</span></div>
+      <div class="stat"><b>14</b><span>Régions couvertes</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="ranking">
+    <div class="section-head">
+      <h2>Les plus fiables cette saison</h2>
+      <p>Classement basé sur la note moyenne, la régularité des avis et le taux de réponse de l'entreprise.</p>
+    </div>
+    <div class="rank-list" id="rankList"></div>
+  </section>
+
+  <section id="reviews">
+    <div class="section-head">
+      <h2>Top 20 avis récents</h2>
+      <p>Les avis les mieux notés et les plus utiles, laissés par des clients partout au Sénégal.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="review-list" id="reviewList"></div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="mark">Teranga Avis</div>
+  Fait avec confiance à Dakar · Ceci est une démonstration avec des données fictives
+</footer>
+
+<script>
+const businesses = [
+  {name:"Chez Fatou", cat:"Restaurant", city:"Dakar", score:98, reviews:412},
+  {name:"Baobab Tech Solutions", cat:"Informatique", city:"Dakar", score:96, reviews:187},
+  {name:"Atelier Sokhna Couture", cat:"Mode & Couture", city:"Thiès", score:95, reviews:264},
+  {name:"Lac Rose Excursions", cat:"Tourisme", city:"Lac Rose", score:93, reviews:329},
+  {name:"Teranga Motors", cat:"Mécanique auto", city:"Rufisque", score:91, reviews:156},
+  {name:"Saveurs du Fleuve", cat:"Restaurant", city:"Saint-Louis", score:89, reviews:203},
+  {name:"Ziguinchor Voyages", cat:"Tourisme", city:"Ziguinchor", score:87, reviews:98},
+  {name:"Yaay Beauté & Spa", cat:"Bien-être", city:"Dakar", score:85, reviews:241},
+];
+
+const reviews = [
+  {name:"Aïssatou D.", biz:"Chez Fatou", stars:5, text:"Le mafé le plus authentique de Dakar, service rapide et souriant à chaque visite.", date:"Il y a 2 jours", cat:"Restaurant"},
+  {name:"Moussa K.", biz:"Baobab Tech Solutions", stars:5, text:"Ils ont réparé mon serveur en une soirée. Techniciens compétents et honnêtes sur les prix.", date:"Il y a 3 jours", cat:"Informatique"},
+  {name:"Fatou N.", biz:"Atelier Sokhna Couture", stars:5, text:"Robe de mariage cousue à la perfection, dans les délais annoncés. Je recommande vivement.", date:"Il y a 4 jours", cat:"Mode & Couture"},
+  {name:"Ibrahima S.", biz:"Lac Rose Excursions", stars:5, text:"Guide passionné, très bonne organisation du transport et des pauses. Excursion inoubliable.", date:"Il y a 5 jours", cat:"Tourisme"},
+  {name:"Khady T.", biz:"Teranga Motors", stars:4, text:"Bon diagnostic, prix correct. Un peu d'attente le samedi mais le travail est sérieux.", date:"Il y a 6 jours", cat:"Mécanique auto"},
+  {name:"Cheikh B.", biz:"Saveurs du Fleuve", stars:5, text:"Le thiéboudienne le plus savoureux que j'ai goûté hors de la maison. Ambiance chaleureuse.", date:"Il y a 1 semaine", cat:"Restaurant"},
+  {name:"Awa F.", biz:"Ziguinchor Voyages", stars:4, text:"Belle découverte de la Casamance, chauffeur ponctuel et prudent sur la route.", date:"Il y a 1 semaine", cat:"Tourisme"},
+  {name:"Ousmane D.", biz:"Yaay Beauté & Spa", stars:5, text:"Massage relaxant, cadre propre et discret. Le personnel prend vraiment le temps.", date:"Il y a 1 semaine", cat:"Bien-être"},
+  {name:"Ndeye Marie L.", biz:"Chez Fatou", stars:5, text:"Toujours fidèle depuis 3 ans. La qualité ne baisse jamais, même aux heures de pointe.", date:"Il y a 8 jours", cat:"Restaurant"},
+  {name:"Mamadou C.", biz:"Baobab Tech Solutions", stars:4, text:"Installation réseau propre pour notre bureau. Un peu cher mais travail durable.", date:"Il y a 9 jours", cat:"Informatique"},
+  {name:"Rokhaya S.", biz:"Atelier Sokhna Couture", stars:5, text:"Retouches faites en 24h avant mon voyage. Très professionnelle et à l'écoute.", date:"Il y a 10 jours", cat:"Mode & Couture"},
+  {name:"Abdou K.", biz:"Lac Rose Excursions", stars:5, text:"Coucher de soleil magnifique, explications historiques très riches pendant la balade.", date:"Il y a 10 jours", cat:"Tourisme"},
+  {name:"Bineta W.", biz:"Teranga Motors", stars:5, text:"Vidange et freins faits en une heure. Devis clair envoyé par téléphone avant travaux.", date:"Il y a 11 jours", cat:"Mécanique auto"},
+  {name:"Serigne M.", biz:"Saveurs du Fleuve", stars:4, text:"Bon rapport qualité-prix, vue agréable sur le fleuve. Service un peu lent le dimanche.", date:"Il y a 12 jours", cat:"Restaurant"},
+  {name:"Coumba G.", biz:"Yaay Beauté & Spa", stars:5, text:"Meilleur soin du visage reçu à Dakar. Produits naturels et personnel très formé.", date:"Il y a 12 jours", cat:"Bien-être"},
+  {name:"Alioune P.", biz:"Ziguinchor Voyages", stars:5, text:"Circuit bien pensé entre villages et mangroves. Chauffeur très respectueux des horaires.", date:"Il y a 13 jours", cat:"Tourisme"},
+  {name:"Sokhna R.", biz:"Chez Fatou", stars:4, text:"Plats copieux et généreux. La salle est petite donc mieux vaut réserver à l'avance.", date:"Il y a 2 semaines", cat:"Restaurant"},
+  {name:"Modou T.", biz:"Baobab Tech Solutions", stars:5, text:"Ont sauvé toutes mes données après une panne de disque dur. Réactivité impressionnante.", date:"Il y a 2 semaines", cat:"Informatique"},
+  {name:"Aminata J.", biz:"Atelier Sokhna Couture", stars:5, text:"Couturière très créative, elle a su transformer un simple croquis en tenue magnifique.", date:"Il y a 2 semaines", cat:"Mode & Couture"},
+  {name:"Lamine F.", biz:"Teranga Motors", stars:4, text:"Bonne équipe, honnête sur ce qui est vraiment nécessaire à réparer. Reviendrai.", date:"Il y a 15 jours", cat:"Mécanique auto"},
+];
+
+function initials(name){
+  return name.split(" ").map(w=>w[0]).slice(0,2).join("");
+}
+function starString(n){
+  return "★".repeat(n) + "☆".repeat(5-n);
+}
+
+// Render ranking
+const rankList = document.getElementById("rankList");
+businesses
+  .slice().sort((a,b)=>b.score-a.score)
+  .forEach((b,i)=>{
+    const tier = i<3 ? "1" : i<6 ? "2" : "3";
+    const el = document.createElement("div");
+    el.className = "rank-card";
+    el.dataset.tier = tier;
+    el.innerHTML = `
+      <div class="rank-num">${i+1}</div>
+      <div class="rank-info">
+        <h3>${b.name}</h3>
+        <div class="rank-meta">${b.cat}<span class="dot">·</span>${b.city}<span class="dot">·</span>${b.reviews} avis</div>
+        <div class="trust-bar-track"><div class="trust-bar-fill" style="width:${b.score}%"></div></div>
+      </div>
+      <div class="rank-score"><b>${b.score}%</b><span>confiance</span></div>
+    `;
+    rankList.appendChild(el);
+  });
+
+// Filters
+const categories = ["Tous", ...new Set(businesses.map(b=>b.cat))];
+const filterBar = document.getElementById("filters");
+let activeCat = "Tous";
+
+function renderReviews(){
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  const filtered = reviews.filter(r => activeCat==="Tous" || r.cat===activeCat).slice(0,20);
+  filtered.forEach((r, idx)=>{
+    const el = document.createElement("div");
+    el.className = "review-card";
+    el.innerHTML = `
+      <div class="review-top">
+        <div class="review-who">
+          <div class="avatar">${initials(r.name)}</div>
+          <div>
+            <div class="who-name">${r.name}</div>
+            <div class="who-biz">${r.biz}</div>
+          </div>
+        </div>
+        <div class="stars">${starString(r.stars)}</div>
+      </div>
+      <p class="review-text">${r.text}</p>
+      <div class="review-foot">
+        <span class="rank-pill">#${idx+1} top avis</span>
+        <span>${r.date}</span>
+      </div>
+    `;
+    list.appendChild(el);
+  });
+}
+
+categories.forEach(cat=>{
+  const btn = document.createElement("button");
+  btn.className = "filter-btn" + (cat==="Tous" ? " active" : "");
+  btn.textContent = cat;
+  btn.onclick = () => {
+    document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCat = cat;
+    renderReviews();
+  };
+  filterBar.appendChild(btn);
+});
+
+renderReviews();
+</script>
+
+</body>
+</html>
